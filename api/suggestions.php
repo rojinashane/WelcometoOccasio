@@ -21,12 +21,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // ── DATABASE CONFIG ── change these to match your MySQL setup
-define('DB_HOST', getenv('MYSQLHOST'));
-define('DB_NAME', getenv('MYSQLDATABASE'));
-define('DB_USER', getenv('MYSQLUSER'));
-define('DB_PASS', getenv('MYSQLPASSWORD'));
-define('DB_PORT', getenv('MYSQLPORT') ?: 3306);
-
+// ── DATABASE CONFIG FOR RAILWAY ──
+define('DB_HOST', $_ENV['MYSQLHOST']);
+define('DB_NAME', $_ENV['MYSQLDATABASE']);
+define('DB_USER', $_ENV['MYSQLUSER']);
+define('DB_PASS', $_ENV['MYSQLPASSWORD']);
+define('DB_PORT', $_ENV['MYSQLPORT']);
 // ── READ & VALIDATE INPUT ──
 $raw  = file_get_contents('php://input');
 $data = json_decode($raw, true);
